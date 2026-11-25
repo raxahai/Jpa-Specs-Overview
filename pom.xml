@@ -11,6 +11,7 @@
   <properties>
     <maven.compiler.release>17</maven.compiler.release>
     <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
+    <spring.version>7.0.7</spring.version>
   </properties>
 
   <dependencies>
@@ -32,10 +33,28 @@
       <artifactId>h2</artifactId>
       <version>2.4.240</version>
     </dependency>
+    <!-- Pulls in Spring IOC container, beans, context   -->
+    <dependency>
+      <groupId>org.springframework</groupId>
+      <artifactId>spring-context</artifactId>
+      <version>${spring.version}</version>
+    </dependency>
+    <!--  Glues spring container functionality to JPA + Hibernate  -->
+    <dependency>
+      <groupId>org.springframework</groupId>
+      <artifactId>spring-orm</artifactId>
+      <version>${spring.version}</version>
+    </dependency>
     <dependency>
       <groupId>org.junit.jupiter</groupId>
       <artifactId>junit-jupiter</artifactId>
       <version>5.11.4</version>
+      <scope>test</scope>
+    </dependency>
+    <dependency>
+      <groupId>org.mockito</groupId>
+      <artifactId>mockito-junit-jupiter</artifactId>
+      <version>5.23.0</version>
       <scope>test</scope>
     </dependency>
   </dependencies>
