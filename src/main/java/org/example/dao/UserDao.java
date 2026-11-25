@@ -4,6 +4,7 @@ import jakarta.persistence.EntityManager;
 import jakarta.persistence.EntityManagerFactory;
 import jakarta.persistence.EntityTransaction;
 import jakarta.transaction.TransactionManager;
+import org.example.dto.CityCount;
 import org.example.entity.User;
 
 import java.util.List;
@@ -20,6 +21,27 @@ public class UserDao {
             User user = em.find(User.class, id);
             System.out.println("Found user: " + user);
             return user;
+        }
+    }
+
+    public List<User> findAllUsers() {
+        try (EntityManager em = emf.createEntityManager()) {
+            return em.createQuery("select u from User u", User.class).getResultList();
+        }
+    }
+
+    public User findByEmail(String email) {
+        try (EntityManager em = emf.createEntityManager()) {
+            return em.createQuery("select u from User u where u.email = :email", User.class)
+                    .setParameter("email", email)
+                    .getSingleResult();
+        }
+    }
+
+    public List<CityCount> groupUsersByCity() {
+        try (EntityManager em = emf.createEntityManager()) {
+            return em.createQuery("select u.city, count(*) from User u group by u.city", CityCount.class)
+                    .getResultList();
         }
     }
 

@@ -15,12 +15,16 @@ public class User {
     @Column(name = "full_name", length = 80)
     private String name;
 
+    @Column(name = "city")
+    private String city;
+
     protected User() {
     }
 
-    public User(String email, String name) {
+    public User(String email, String name, String city) {
         this.email = email;
         this.name = name;
+        this.city = city;
     }
 
     public Long getId() {
@@ -33,6 +37,10 @@ public class User {
 
     public String getName() {
         return name;
+    }
+
+    public String getCity() {
+        return city;
     }
 
     public void setName(String name) {
