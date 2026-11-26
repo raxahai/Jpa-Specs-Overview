@@ -33,17 +33,11 @@
       <artifactId>h2</artifactId>
       <version>2.4.240</version>
     </dependency>
-    <!-- Pulls in Spring IOC container, beans, context   -->
+    <!-- Pulls in Spring IOC container, beans, context, transaction(spring-tx) and Spring data commons   -->
     <dependency>
-      <groupId>org.springframework</groupId>
-      <artifactId>spring-context</artifactId>
-      <version>${spring.version}</version>
-    </dependency>
-    <!--  Glues spring container functionality to JPA + Hibernate  -->
-    <dependency>
-      <groupId>org.springframework</groupId>
-      <artifactId>spring-orm</artifactId>
-      <version>${spring.version}</version>
+      <groupId>org.springframework.data</groupId>
+      <artifactId>spring-data-jpa</artifactId>
+      <version>4.1.2</version>
     </dependency>
     <dependency>
       <groupId>org.junit.jupiter</groupId>
