@@ -10,6 +10,8 @@ import org.example.repository.UserRepository;
 import org.example.service.UserService;
 import org.springframework.context.ApplicationContext;
 import org.springframework.context.annotation.AnnotationConfigApplicationContext;
+import org.springframework.data.domain.PageRequest;
+import org.springframework.data.domain.Sort;
 
 import java.util.List;
 
@@ -33,6 +35,12 @@ public class JpaApplication {
         System.out.println(u);
 
         userRepository.groupUsersByCity().forEach(System.out::println);
+
+        userRepository.findByCity("Karachi", PageRequest.of(0,5))
+                .forEach(System.out::println);
+
+        userRepository.findAll(Sort.by("name").descending())
+                        .forEach(System.out::println);
 
         emf.close();
     }

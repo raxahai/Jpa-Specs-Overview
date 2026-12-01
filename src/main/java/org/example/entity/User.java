@@ -53,6 +53,7 @@ public class User {
                 "id=" + id +
                 ", email='" + email + '\'' +
                 ", name='" + name + '\'' +
+                ", city='" + city + '\'' +
                 '}';
     }
 }
