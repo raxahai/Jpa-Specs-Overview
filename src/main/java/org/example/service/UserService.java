@@ -4,6 +4,10 @@ import jakarta.persistence.EntityManager;
 import jakarta.persistence.PersistenceContext;
 import org.example.dto.CityCount;
 import org.example.entity.User;
+import org.example.repository.UserRepository;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.PageRequest;
+import org.springframework.data.domain.Sort;
 import org.springframework.stereotype.Component;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
@@ -12,46 +16,41 @@ import java.util.List;
 
 @Service
 public class UserService {
-    @PersistenceContext
-    private EntityManager em;
+    private final UserRepository userRepository;
 
-    @Transactional(readOnly = true)
+    public UserService(UserRepository userRepository) {
+        this.userRepository = userRepository;
+    }
+
     public User find(Long id) {
-        User user = em.find(User.class, id);
-        System.out.println("Found user: " + user);
-        return user;
+        return userRepository.findById(id).orElseThrow();
     }
 
-    @Transactional(readOnly = true)
+    public List<User> findAllUsers(Sort sort){
+        return userRepository.findAll(sort);
+    }
     public List<User> findAllUsers() {
-        return em.createQuery("select u from User u", User.class).getResultList();
+        return userRepository.findAll();
     }
 
-    @Transactional(readOnly = true)
     public User findByEmail(String email) {
-        return em.createQuery("select u from User u where u.email = :email", User.class)
-                .setParameter("email", email)
-                .getSingleResult();
+        return userRepository.findByEmail(email).orElseThrow();
 
     }
 
-    @Transactional(readOnly = true)
+    public Page<User> findByCity(String city){
+        return userRepository.findByCity(city, PageRequest.of(0,5));
+    }
+
     public List<CityCount> groupUsersByCity() {
-        return em.createQuery("select u.city, count(*) from User u group by u.city", CityCount.class)
-                .getResultList();
+        return userRepository.groupUsersByCity();
 
     }
 
-    @Transactional
-    public void save(User u) {
+    public User save(User u) {
         System.out.println("Resource persist starts");
-        em.persist(u);
+        User saved = userRepository.save(u);
         System.out.println("Transaction committed");
-    }
-
-    public void createThanFail(User u) {
-        em.persist(u);
-        em.flush();
-        throw new IllegalStateException("Something went wrong");
+        return saved;
     }
 }
