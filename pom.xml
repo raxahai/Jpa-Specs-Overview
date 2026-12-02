@@ -39,6 +39,12 @@
       <artifactId>spring-data-jpa</artifactId>
       <version>4.1.2</version>
     </dependency>
+    <!--  For JPA auditing and lifecycle callbacks  -->
+    <dependency>
+      <groupId>org.springframework</groupId>
+      <artifactId>spring-aspects</artifactId>
+      <version>7.0.10</version>
+    </dependency>
     <dependency>
       <groupId>org.junit.jupiter</groupId>
       <artifactId>junit-jupiter</artifactId>
