@@ -26,9 +26,10 @@ public class UserService {
         return userRepository.findById(id).orElseThrow();
     }
 
-    public List<User> findAllUsers(Sort sort){
+    public List<User> findAllUsers(Sort sort) {
         return userRepository.findAll(sort);
     }
+
     public List<User> findAllUsers() {
         return userRepository.findAll();
     }
@@ -38,8 +39,8 @@ public class UserService {
 
     }
 
-    public Page<User> findByCity(String city){
-        return userRepository.findByCity(city, PageRequest.of(0,5));
+    public Page<User> findByCity(String city) {
+        return userRepository.findByCity(city, PageRequest.of(0, 5));
     }
 
     public List<CityCount> groupUsersByCity() {
@@ -52,5 +53,10 @@ public class UserService {
         User saved = userRepository.save(u);
         System.out.println("Transaction committed");
         return saved;
+    }
+
+    @Transactional
+    public void delete(Long userId) {
+        userRepository.deleteById(userId);
     }
 }
