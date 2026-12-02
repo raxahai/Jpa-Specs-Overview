@@ -12,6 +12,7 @@
 
         <!-- Entities -->
         <class>org.example.entity.User</class>
+        <class>org.example.entity.Post</class>
 
         <properties>
             <!-- Standard JPA properties: any implementation understands these -->
