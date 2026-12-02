@@ -19,29 +19,34 @@ public class JpaApplication {
     public static void main(String[] args) {
         ApplicationContext context = new AnnotationConfigApplicationContext(AppConfig.class);
         EntityManagerFactory emf = context.getBean(EntityManagerFactory.class);
-        UserRepository userRepository = context.getBean(UserRepository.class);
+        UserService userService = context.getBean(UserService.class);
 
         System.out.println("Interface you asked for: EntityManagerFactory (from the spec)");
         System.out.println("Object you actually got: " + emf.getClass().getName());
 
-        userRepository.save(new User("syedrazahaider019@gmail.com", "Raza Haider", "Karachi"));
-        userRepository.save(new User("xyz@gmail.com", "Irteza Haider", "Islamabad"));
-        userRepository.save(new User("mno@gmail.com", "Hussain Haider", "Karachi"));
-        userRepository.save(new User("pqr@gmail.com", "Sabeen Haider", "Tallinn"));
+        userService.save(new User("syedrazahaider019@gmail.com", "Raza Haider", "Karachi"));
+        userService.save(new User("xyz@gmail.com", "Irteza Haider", "Islamabad"));
+        userService.save(new User("mno@gmail.com", "Hussain Haider", "Karachi"));
+        User u = userService.save(new User("pqr@gmail.com", "Sabeen Haider", "Tallinn"));
+        printAudit(u);
 
-        userRepository.findAll().forEach(System.out::println);
+        userService.findAllUsers().forEach(System.out::println);
 
-        User u = userRepository.findByEmail("pqr@gmail.com").orElseThrow();
-        System.out.println(u);
+        User p = userService.findByEmail("pqr@gmail.com");
+        System.out.println(p);
 
-        userRepository.groupUsersByCity().forEach(System.out::println);
+        userService.groupUsersByCity().forEach(System.out::println);
 
-        userRepository.findByCity("Karachi", PageRequest.of(0,5))
-                .forEach(System.out::println);
+        userService.findByCity("Karachi").forEach(System.out::println);
 
-        userRepository.findAll(Sort.by("name").descending())
+        userService.findAllUsers(Sort.by("name").descending())
                         .forEach(System.out::println);
 
         emf.close();
+    }
+
+    private static void printAudit(User u) {
+        System.out.println(">> created " + u.getCreatedAt() + " by " + u.getCreatedBy());
+        System.out.println(">> updated " + u.getUpdatedAt() + " by " + u.getUpdatedBy());
     }
 }
