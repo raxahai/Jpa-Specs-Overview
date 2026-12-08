@@ -5,8 +5,10 @@ import jakarta.persistence.Persistence;
 import org.example.config.AppConfig;
 import org.example.dao.UserDao;
 import org.example.dto.CityCount;
+import org.example.entity.Profile;
 import org.example.entity.User;
 import org.example.repository.UserRepository;
+import org.example.service.ProfileService;
 import org.example.service.UserService;
 import org.springframework.context.ApplicationContext;
 import org.springframework.context.annotation.AnnotationConfigApplicationContext;
@@ -20,6 +22,7 @@ public class JpaApplication {
         ApplicationContext context = new AnnotationConfigApplicationContext(AppConfig.class);
         EntityManagerFactory emf = context.getBean(EntityManagerFactory.class);
         UserService userService = context.getBean(UserService.class);
+        ProfileService profileService = context.getBean(ProfileService.class);
 
         System.out.println("Interface you asked for: EntityManagerFactory (from the spec)");
         System.out.println("Object you actually got: " + emf.getClass().getName());
@@ -27,8 +30,12 @@ public class JpaApplication {
         userService.save(new User("syedrazahaider019@gmail.com", "Raza Haider", "Karachi"));
         userService.save(new User("xyz@gmail.com", "Irteza Haider", "Islamabad"));
         userService.save(new User("mno@gmail.com", "Hussain Haider", "Karachi"));
-        User u = userService.save(new User("pqr@gmail.com", "Sabeen Haider", "Tallinn"));
-        printAudit(u);
+        User s = new User("pqr@gmail.com", "Sabeen Haider", "Tallinn");
+        Profile profile = new Profile("I am a cool guy");
+        s.setProfile(profile);
+        profile.setUser(s);
+        User saved = userService.save(s); // Saving from the inverse side since it has CascadeType.Persist
+        printAudit(saved);
 
         userService.findAllUsers().forEach(System.out::println);
 
@@ -40,7 +47,7 @@ public class JpaApplication {
         userService.findByCity("Karachi").forEach(System.out::println);
 
         userService.findAllUsers(Sort.by("name").descending())
-                        .forEach(System.out::println);
+                .forEach(System.out::println);
 
         emf.close();
     }
