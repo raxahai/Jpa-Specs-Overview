@@ -4,7 +4,7 @@ import jakarta.persistence.*;
 
 @Entity
 @Table(name = "users")
-public class User extends Auditable{
+public class User extends Auditable {
     @Id
     @GeneratedValue(strategy = GenerationType.SEQUENCE)
     private Long id;
@@ -17,6 +17,9 @@ public class User extends Auditable{
 
     @Column(name = "city")
     private String city;
+
+    @OneToOne(mappedBy = "user", cascade = CascadeType.ALL, orphanRemoval = true)
+    private Profile profile;
 
     protected User() {
     }
@@ -47,6 +50,10 @@ public class User extends Auditable{
         this.name = name;
     }
 
+    public void setProfile(Profile profile) {
+        this.profile = profile;
+    }
+
     @Override
     public String toString() {
         return "User{" +
@@ -54,6 +61,7 @@ public class User extends Auditable{
                 ", email='" + email + '\'' +
                 ", name='" + name + '\'' +
                 ", city='" + city + '\'' +
+                ", profile=" + profile +
                 '}';
     }
 }
