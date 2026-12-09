@@ -14,6 +14,7 @@
         <class>org.example.entity.User</class>
         <class>org.example.entity.Post</class>
         <class>org.example.entity.Profile</class>
+        <class>org.example.entity.Tag</class>
 
         <properties>
             <!-- Standard JPA properties: any implementation understands these -->
