@@ -14,4 +14,7 @@ public interface PostRepository extends JpaRepository<Post, Long> {
 
     @Query("select p from Post p where p.author.city = :city")
     List<Post> postsFromCity(@Param("city") String city);
+
+    @Query("select p from Post p join fetch p.author u left join fetch u.profile left join fetch p.tags")
+    List<Post> findAllWithTags();
 }
