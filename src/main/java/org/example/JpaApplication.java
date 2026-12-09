@@ -1,53 +1,40 @@
 package org.example;
 
 import jakarta.persistence.EntityManagerFactory;
-import jakarta.persistence.Persistence;
 import org.example.config.AppConfig;
-import org.example.dao.UserDao;
-import org.example.dto.CityCount;
-import org.example.entity.Profile;
 import org.example.entity.User;
-import org.example.repository.UserRepository;
-import org.example.service.ProfileService;
+import org.example.service.PostService;
+import org.example.service.TagService;
 import org.example.service.UserService;
 import org.springframework.context.ApplicationContext;
 import org.springframework.context.annotation.AnnotationConfigApplicationContext;
-import org.springframework.data.domain.PageRequest;
-import org.springframework.data.domain.Sort;
-
-import java.util.List;
 
 public class JpaApplication {
     public static void main(String[] args) {
         ApplicationContext context = new AnnotationConfigApplicationContext(AppConfig.class);
         EntityManagerFactory emf = context.getBean(EntityManagerFactory.class);
         UserService userService = context.getBean(UserService.class);
-        ProfileService profileService = context.getBean(ProfileService.class);
+        PostService postService = context.getBean(PostService.class);
+        TagService tagService = context.getBean(TagService.class);
 
         System.out.println("Interface you asked for: EntityManagerFactory (from the spec)");
         System.out.println("Object you actually got: " + emf.getClass().getName());
 
-        userService.save(new User("syedrazahaider019@gmail.com", "Raza Haider", "Karachi"));
-        userService.save(new User("xyz@gmail.com", "Irteza Haider", "Islamabad"));
-        userService.save(new User("mno@gmail.com", "Hussain Haider", "Karachi"));
-        User s = new User("pqr@gmail.com", "Sabeen Haider", "Tallinn");
-        Profile profile = new Profile("I am a cool guy");
-        s.setProfile(profile);
-        profile.setUser(s);
-        User saved = userService.save(s); // Saving from the inverse side since it has CascadeType.Persist
-        printAudit(saved);
+        // User saved with Profile
+        User user = userService.createUserWithProfile("raxa.hai@gmail.com",
+                "Syed Raza Haider", "Karachi", "I am a cool programmer");
 
-        userService.findAllUsers().forEach(System.out::println);
+        // Creating tags
+        tagService.createTags("JAVA", "Jpa", "Spring");
 
-        User p = userService.findByEmail("pqr@gmail.com");
-        System.out.println(p);
+        postService.createPostWithTags(user, "This is a learning post JPA", 1L, 2L);
+        postService.createPostWithTags(user, "Java Initials", 1L);
 
-        userService.groupUsersByCity().forEach(System.out::println);
 
-        userService.findByCity("Karachi").forEach(System.out::println);
+        postService.findAllWithTags().forEach(System.out::println);
 
-        userService.findAllUsers(Sort.by("name").descending())
-                .forEach(System.out::println);
+        // This should trigger cascade on tags, but it triggers select...delete
+        postService.delete(1L);
 
         emf.close();
     }
