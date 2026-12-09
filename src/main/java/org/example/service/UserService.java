@@ -3,6 +3,7 @@ package org.example.service;
 import jakarta.persistence.EntityManager;
 import jakarta.persistence.PersistenceContext;
 import org.example.dto.CityCount;
+import org.example.entity.Profile;
 import org.example.entity.User;
 import org.example.repository.UserRepository;
 import org.springframework.data.domain.Page;
@@ -46,6 +47,14 @@ public class UserService {
     public List<CityCount> groupUsersByCity() {
         return userRepository.groupUsersByCity();
 
+    }
+
+    public User createUserWithProfile(String email, String name, String city, String bio) {
+        User user = new User(email, name, city);
+        Profile profile = new Profile(bio);
+        user.setProfile(profile);
+        profile.setUser(user);
+        return userRepository.save(user);
     }
 
     public User save(User u) {
