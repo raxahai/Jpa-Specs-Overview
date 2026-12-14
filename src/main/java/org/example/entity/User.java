@@ -2,6 +2,9 @@ package org.example.entity;
 
 import jakarta.persistence.*;
 
+import java.util.ArrayList;
+import java.util.List;
+
 @Entity
 @Table(name = "users")
 public class User extends Auditable {
@@ -20,6 +23,9 @@ public class User extends Auditable {
 
     @OneToOne(mappedBy = "user", cascade = CascadeType.ALL, orphanRemoval = true)
     private Profile profile;
+
+    @OneToMany(mappedBy = "author", cascade = CascadeType.ALL, orphanRemoval = true)
+    private List<Post> posts;
 
     protected User() {
     }
@@ -52,6 +58,12 @@ public class User extends Auditable {
 
     public void setProfile(Profile profile) {
         this.profile = profile;
+    }
+
+    public void addPost(Post post) {
+        if (posts == null) posts = new ArrayList<>();
+        posts.add(post);
+        post.setAuthor(this);
     }
 
     @Override
