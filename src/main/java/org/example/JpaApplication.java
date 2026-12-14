@@ -23,9 +23,8 @@ public class JpaApplication {
         System.out.println("Object you actually got: " + emf.getClass().getName());
 
         // User saved with Profile
-        User user = userService.createUserWithProfile("raxa.hai@gmail.com",
-                "Syed Raza Haider", "Karachi", "I am a cool programmer");
-
+        User user = userService.createUserWithProfileWithPostWithTags("raxa.hai@gmail.com",
+                "Syed Raza Haider", "Karachi", "I am a cool programmer", "This is default post");
 
 
         // Creating tags
@@ -36,6 +35,7 @@ public class JpaApplication {
 
 
         postService.findAllWithTags().forEach(System.out::println);
+        tagService.findAll().forEach(System.out::println);
 
         // This should trigger cascade on tags, but it triggers select...delete
         postService.delete(1L);
