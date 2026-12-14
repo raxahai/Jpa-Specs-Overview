@@ -20,6 +20,10 @@ public class TagService {
         tagRepository.saveAll(tags);
     }
 
+    public List<Tag> findAll(){
+        return tagRepository.findAll();
+    }
+
     public void delete(Long id) {
         tagRepository.deleteById(id);
     }
