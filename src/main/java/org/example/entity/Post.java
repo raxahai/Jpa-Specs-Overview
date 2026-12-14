@@ -2,6 +2,7 @@ package org.example.entity;
 
 import jakarta.persistence.*;
 
+import java.util.HashSet;
 import java.util.Set;
 
 @Entity
@@ -27,6 +28,10 @@ public class Post {
     protected Post() {
     }
 
+    public Post(String title) {
+        this.title = title;
+    }
+
     public Post(String title, User author) {
         this.title = title;
         this.author = author;
@@ -46,6 +51,15 @@ public class Post {
 
     public void setTags(Set<Tag> tags) {
         this.tags = tags;
+    }
+
+    public void setTag(Tag tag){
+        if(tags == null) tags = new HashSet<>();
+        tags.add(tag);
+    }
+
+    public void setAuthor(User author) {
+        this.author = author;
     }
 
     @Override
