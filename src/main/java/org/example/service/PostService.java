@@ -59,7 +59,7 @@ public class PostService {
 
     @Transactional(readOnly = true)
     public List<Post> findAllWithTags() {
-        return postRepository.findAllWithTags();
+        return postRepository.findAllWithTagsBy();
     }
 
     public void delete(Long id) {
