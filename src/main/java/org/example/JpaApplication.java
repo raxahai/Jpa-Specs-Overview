@@ -6,6 +6,8 @@ import org.example.entity.User;
 import org.example.service.PostService;
 import org.example.service.TagService;
 import org.example.service.UserService;
+import org.hibernate.SessionFactory;
+import org.hibernate.stat.Statistics;
 import org.springframework.context.ApplicationContext;
 import org.springframework.context.annotation.AnnotationConfigApplicationContext;
 
@@ -24,6 +26,8 @@ public class JpaApplication {
         User user = userService.createUserWithProfile("raxa.hai@gmail.com",
                 "Syed Raza Haider", "Karachi", "I am a cool programmer");
 
+
+
         // Creating tags
         tagService.createTags("JAVA", "Jpa", "Spring");
 
@@ -35,6 +39,12 @@ public class JpaApplication {
 
         // This should trigger cascade on tags, but it triggers select...delete
         postService.delete(1L);
+
+        Statistics stats = emf.unwrap(SessionFactory.class).getStatistics();
+        System.out.println(">> query count: " + stats.getQueryExecutionCount());
+        System.out.println(">> entity load count: " + stats.getEntityLoadCount());
+        System.out.println(">> entity insert count: " + stats.getEntityInsertCount());
+        System.out.println(">> second level cache hit count: " + stats.getSecondLevelCacheHitCount());
 
         emf.close();
     }
