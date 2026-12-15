@@ -3,6 +3,7 @@ package org.example;
 import jakarta.persistence.EntityManagerFactory;
 import org.example.config.AppConfig;
 import org.example.entity.User;
+import org.example.service.NPlusOneService;
 import org.example.service.PostService;
 import org.example.service.TagService;
 import org.example.service.UserService;
@@ -26,6 +27,8 @@ public class JpaApplication {
         User user = userService.createUserWithProfileWithPostWithTags("raxa.hai@gmail.com",
                 "Syed Raza Haider", "Karachi", "I am a cool programmer", "This is default post");
 
+        User user2 = userService.createUserWithProfileWithPostWithTags("irteza@gmail.com",
+                "Syed Irteza Haider", "Karachi", "I am a cool finance guy", "This is default post");
 
         // Creating tags
         tagService.createTags("JAVA", "Jpa", "Spring");
@@ -33,9 +36,10 @@ public class JpaApplication {
         postService.createPostWithTags(user, "This is a learning post JPA", 1L, 2L);
         postService.createPostWithTags(user, "Java Initials", 1L);
 
-
-        postService.findAllWithTags().forEach(System.out::println);
-        tagService.findAll().forEach(System.out::println);
+        NPlusOneService nPlusOneService = context.getBean(NPlusOneService.class);
+        nPlusOneService.pageWithFetch();
+        nPlusOneService.pageThenPosts();
+        nPlusOneService.twoStepPage();
 
         // This should trigger cascade on tags, but it triggers select...delete
         postService.delete(1L);
