@@ -52,6 +52,10 @@ public class User extends Auditable {
         return city;
     }
 
+    public List<Post> getPosts() {
+        return posts;
+    }
+
     public void setName(String name) {
         this.name = name;
     }
