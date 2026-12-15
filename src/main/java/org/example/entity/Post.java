@@ -68,7 +68,6 @@ public class Post {
                 "id=" + id +
                 ", title='" + title + '\'' +
                 ", author=" + author +
-                ", tags=" + tags +
                 '}';
     }
 }
